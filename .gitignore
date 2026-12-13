@@ -1,0 +1,11 @@
+bin/
+obj/
+dist/
+*.user
+.vs/
+*.zip
+instalador/*.exe
+__pycache__/
+amostras/*.bmp
+testes/mk8/*.ftex
+testes/mk8/*.bmp

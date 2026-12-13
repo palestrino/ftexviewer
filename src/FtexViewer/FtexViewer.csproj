@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyTitle>FtexViewer — Visualizador de .ftex</AssemblyTitle>
+    <AssemblyDescription>Visualiza texturas .ftex (Fox Engine / MGSV / PES), .ftc/.ftu (IW2) e .dds no Windows.</AssemblyDescription>
+    <AssemblyVersion>1.4.0.0</AssemblyVersion>
+    <FileVersion>1.4.0.0</FileVersion>
+    <Copyright>MIT</Copyright>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <!-- O decodificador (Core) é compilado DENTRO do exe: um único arquivo,
+       sem DLL acompanhando, para não falhar quando só o .exe é copiado
+       ou executado de dentro do zip. -->
+  <ItemGroup>
+    <Compile Include="..\FtexViewer.Core\*.cs" Link="Core\%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.ico" />
+  </ItemGroup>
+</Project>
