@@ -17,9 +17,30 @@ namespace FtexDump
             Console.OutputEncoding = System.Text.Encoding.UTF8;
             if (args.Length == 0 || args[0] == "-h" || args[0] == "--help" || args[0] == "/?")
             {
-                Console.WriteLine("FtexDump 1.5.0 — converte .ftex/.ftc/.ftu/.dds em .bmp/.png e extrai .dds");
+                Console.WriteLine("FtexDump 1.6.0 — converte .ftex/.ftc/.ftu/.dds em .bmp/.png e extrai .dds");
                 Console.WriteLine("Uso: FtexDump entrada.ftex [saida.bmp] [--dds saida.dds] [--png saida.png] [--mip N]");
                 return args.Length == 0 ? 2 : 0;
+            }
+
+            if (args[0] == "--check-update")
+            {
+                using (var http = new System.Net.Http.HttpClient())
+                {
+                    http.DefaultRequestHeaders.UserAgent.ParseAdd("FtexViewer/1.6.0");
+                    string json = http.GetStringAsync(
+                        "https://api.github.com/repos/palestrino/ftexviewer/releases/latest")
+                        .GetAwaiter().GetResult();
+                    ReleaseInfo r = ReleaseInfo.ParseLatestReleaseJson(json);
+                    if (r == null) { Console.WriteLine("Sem release."); return 1; }
+                    Console.WriteLine("Tag:    " + r.Tag);
+                    Console.WriteLine("Versão: " + r.VersionText);
+                    Console.WriteLine("Página: " + r.PageUrl);
+                    Console.WriteLine("Zip:    " + r.ZipName + " (" + r.ZipSize + " bytes)");
+                    Console.WriteLine("URL:    " + r.ZipUrl);
+                    Console.WriteLine("Mais nova que 1.5.0: " + r.IsNewerThan("1.5.0"));
+                    Console.WriteLine("Mais nova que 9.9.9: " + r.IsNewerThan("9.9.9"));
+                    return 0;
+                }
             }
 
             string input = args[0];

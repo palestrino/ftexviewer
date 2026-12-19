@@ -49,7 +49,7 @@ namespace FtexViewer
                 Text = L.T("about.checkUpdates"),
                 AutoSize = true
             };
-            btnUpdates.Click += (s, e) => UpdateChecker.Check(this);
+            btnUpdates.Click += (s, e) => UpdateChecker.Check(this, null);
             buttons.Controls.Add(btnClose);
             buttons.Controls.Add(btnUpdates);
             Controls.Add(buttons);

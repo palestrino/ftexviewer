@@ -300,10 +300,32 @@ namespace FtexViewer.Core
                 "Ya tienes la versión más reciente ({0}).",
                 "У вас уже последняя версия ({0})." } },
             { "update.available", new[] {
-                "Há uma versão nova: {0} (você tem a {1}).\n\nQuer abrir a página de download?",
-                "A new version is available: {0} (you have {1}).\n\nOpen the download page?",
-                "Hay una versión nueva: {0} (tienes la {1}).\n\n¿Abrir la página de descarga?",
-                "Доступна новая версия: {0} (у вас {1}).\n\nОткрыть страницу загрузки?" } },
+                "Há uma versão nova: {0} (você tem a {1}).\n\nQuer baixar e instalar agora? O programa fecha e reabre sozinho na versão nova.",
+                "A new version is available: {0} (you have {1}).\n\nDownload and install it now? The program will close and reopen in the new version.",
+                "Hay una versión nueva: {0} (tienes la {1}).\n\n¿Descargarla e instalarla ahora? El programa se cierra y se reabre en la versión nueva.",
+                "Доступна новая версия: {0} (у вас {1}).\n\nСкачать и установить сейчас? Программа закроется и откроется в новой версии." } },
+            { "update.downloading", new[] {
+                "Baixando a versão {0}... {1}%",
+                "Downloading version {0}... {1}%",
+                "Descargando la versión {0}... {1}%",
+                "Загрузка версии {0}... {1}%" } },
+            { "update.preparing", new[] {
+                "Preparando a instalação...",
+                "Preparing the installation...",
+                "Preparando la instalación...",
+                "Подготовка установки..." } },
+            { "update.cancel", new[] {
+                "Cancelar", "Cancel", "Cancelar", "Отмена" } },
+            { "update.downloadFailed", new[] {
+                "Não foi possível atualizar pelo programa.\n\n{0}\n\nQuer abrir a página de download?",
+                "Could not update from within the program.\n\n{0}\n\nOpen the download page instead?",
+                "No se pudo actualizar desde el programa.\n\n{0}\n\n¿Abrir la página de descarga?",
+                "Не удалось обновить из программы.\n\n{0}\n\nОткрыть страницу загрузки?" } },
+            { "update.noPackage", new[] {
+                "A release não traz o pacote .zip do programa.",
+                "The release does not include the program .zip package.",
+                "La release no incluye el paquete .zip del programa.",
+                "В релизе нет zip-пакета программы." } },
             { "update.failed", new[] {
                 "Não foi possível verificar atualizações agora.\n\n{0}",
                 "Could not check for updates right now.\n\n{0}",

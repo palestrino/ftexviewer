@@ -1,4 +1,4 @@
-# FtexViewer 1.5.0 — Visualizador de .ftex para Windows
+# FtexViewer 1.6.0 — Visualizador de .ftex para Windows
 
 Programa para Windows que abre e mostra imagens em **.ftex** — o formato de
 textura da **Fox Engine** (Metal Gear Solid V, PES 2016–2021 / eFootball) e
@@ -7,7 +7,7 @@ do **Mario Kart 8 / BFRES** (Wii U) — além de **.ftc / .ftu**
 
 ## Instalar (recomendado)
 
-Rode o `FtexViewer-1.5.0-Setup.exe` (o instalador pergunta o idioma:
+Rode o `FtexViewer-1.6.0-Setup.exe` (o instalador pergunta o idioma:
 português, inglês, espanhol ou russo):
 
 - Instala em `C:\Program Files\FtexViewer` (ou na pasta que você escolher).
@@ -82,7 +82,10 @@ aplicativo** e escolha o `FtexViewer.exe`.
   `%APPDATA%\FtexViewer\settings.txt`.
 - **Atualizações:** `Ajuda > Verificar atualizações...` (ou o botão na
   janela `Ajuda > Sobre o FtexViewer`) consulta a versão mais recente
-  publicada e oferece abrir a página de download.
+  publicada e, havendo novidade, baixa e instala **dentro do próprio
+  programa**: ele fecha, atualiza e reabre sozinho no arquivo que estava
+  aberto (na versão instalada o Windows pede a confirmação de
+  administrador, como numa instalação normal).
 
 ## Importante: os arquivos .ftexs
 

@@ -1,5 +1,5 @@
 ; FtexViewer — instalador para Windows (NSIS 3)
-; Gera: FtexViewer-1.5.0-Setup.exe
+; Gera: FtexViewer-1.6.0-Setup.exe
 ; Rodar a partir desta pasta (instalador/):
 ;   makensis FtexViewer.nsi
 ;
@@ -12,7 +12,7 @@
 ; (só devolve a extensão se ela ainda apontar para o FtexViewer).
 
 !define APPNAME "FtexViewer"
-!define VERSION "1.5.0"
+!define VERSION "1.6.0"
 !define PUBLISHER "FtexViewer"
 
 Name "${APPNAME} ${VERSION}"

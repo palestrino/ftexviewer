@@ -223,7 +223,7 @@ namespace FtexViewer
                 (s, e) =>
                 {
                     _lblStatus.Text = L.T("update.checking");
-                    UpdateChecker.Check(this);
+                    UpdateChecker.Check(this, _image == null ? null : _image.FilePath);
                 }));
             mAjuda.DropDownItems.Add(new ToolStripSeparator());
             mAjuda.DropDownItems.Add(MenuItem(L.T("menu.about"), null, (s, e) => ShowAbout()));
