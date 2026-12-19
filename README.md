@@ -14,12 +14,13 @@ PES 2016–2021 / eFootball) and Mario Kart 8 / BFRES (Wii U), plus
 
 Baixe a versão mais recente em
 [Releases](https://github.com/palestrino/ftexviewer/releases) — o zip traz o
-instalador (`FtexViewer-*-Setup.exe`, associa .ftex/.ftc/.ftu e adiciona
-"Converter para DDS" ao menu de contexto) e a versão portátil.
+instalador (`FtexViewer-*-Setup.exe`, associa .ftex/.ftc/.ftu/.dds e
+adiciona "Converter para DDS"/"Converter para PNG" ao menu de contexto) e a versão portátil.
 
 Get the latest version from
 [Releases](https://github.com/palestrino/ftexviewer/releases) — the zip
-contains the installer (file associations + "Convert to DDS" context menu)
+contains the installer (file associations for .ftex/.ftc/.ftu/.dds +
+"Convert to DDS"/"Convert to PNG" context menu)
 and a portable build. Requires .NET Framework 4.7.2+ (built into Windows
 10/11). Single executable, no extra DLLs.
 

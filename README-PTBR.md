@@ -1,4 +1,4 @@
-# FtexViewer 1.4.0 — Visualizador de .ftex para Windows
+# FtexViewer 1.5.0 — Visualizador de .ftex para Windows
 
 Programa para Windows que abre e mostra imagens em **.ftex** — o formato de
 textura da **Fox Engine** (Metal Gear Solid V, PES 2016–2021 / eFootball) e
@@ -7,15 +7,17 @@ do **Mario Kart 8 / BFRES** (Wii U) — além de **.ftc / .ftu**
 
 ## Instalar (recomendado)
 
-Rode o `FtexViewer-1.4.0-Setup.exe` (o instalador pergunta o idioma:
+Rode o `FtexViewer-1.5.0-Setup.exe` (o instalador pergunta o idioma:
 português, inglês, espanhol ou russo):
 
 - Instala em `C:\Program Files\FtexViewer` (ou na pasta que você escolher).
 - Cria atalhos no Menu Iniciar e na Área de Trabalho.
 - Associa os arquivos **.ftex**, **.ftc** e **.ftu** ao programa: depois de
-  instalar, dar dois cliques num .ftex abre ele direto no FtexViewer.
+  instalar, dar dois cliques num .ftex ou .dds abre ele direto no FtexViewer.
 - Adiciona **Converter para DDS** no menu de contexto do Windows: clique
-  com o botão direito num .ftex (ou .ftc/.ftu) e o programa cria o `.dds`
+  com o botão direito num .ftex (ou .ftc/.ftu) e o programa cria o `.dds`;
+  num .dds, o menu traz **Converter para PNG**, que cria o `.png` do mesmo
+  jeito
   na mesma pasta, com o mesmo nome, sem abrir a janela.
 - O desinstalador fica no Painel de Controle e no Menu Iniciar; ele remove
   o programa e a associação (se nenhum outro programa assumiu a extensão).
@@ -65,6 +67,11 @@ aplicativo** e escolha o `FtexViewer.exe`.
   para selecionar vários arquivos de uma vez. Pela linha de comando é
   `FtexViewer.exe /convertdds textura.ftex`. O item no menu de contexto só
   existe na versão instalada; na portátil, use o `Arquivo > Exportar DDS...`
+- **Arquivos .dds:** depois de instalar, dar dois cliques num .dds também
+  abre ele direto no FtexViewer, e o botão direito num .dds traz
+  **Converter para PNG** (cria o `.png` na mesma pasta, mesmo nome,
+  sobrescrevendo o que já existir). Pela linha de comando é
+  `FtexViewer.exe /convertpng textura.dds`.
 - **Copiar imagem:** Ctrl+C — cola a imagem em qualquer editor.
 - **Tema claro/escuro:** menu `Opções > Tema` — Claro, Escuro ou
   Automático (acompanha o tema do Windows, inclusive quando ele muda com

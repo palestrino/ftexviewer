@@ -17,18 +17,20 @@ namespace FtexDump
             Console.OutputEncoding = System.Text.Encoding.UTF8;
             if (args.Length == 0 || args[0] == "-h" || args[0] == "--help" || args[0] == "/?")
             {
-                Console.WriteLine("FtexDump 1.4.0 — converte .ftex/.ftc/.ftu/.dds em .bmp e extrai .dds");
-                Console.WriteLine("Uso: FtexDump entrada.ftex [saida.bmp] [--dds saida.dds] [--mip N]");
+                Console.WriteLine("FtexDump 1.5.0 — converte .ftex/.ftc/.ftu/.dds em .bmp/.png e extrai .dds");
+                Console.WriteLine("Uso: FtexDump entrada.ftex [saida.bmp] [--dds saida.dds] [--png saida.png] [--mip N]");
                 return args.Length == 0 ? 2 : 0;
             }
 
             string input = args[0];
             string bmpOut = null;
             string ddsOut = null;
+            string pngOut = null;
             int mip = 0;
             for (int i = 1; i < args.Length; i++)
             {
                 if (args[i] == "--dds" && i + 1 < args.Length) ddsOut = args[++i];
+                else if (args[i] == "--png" && i + 1 < args.Length) pngOut = args[++i];
                 else if (args[i] == "--mip" && i + 1 < args.Length) mip = int.Parse(args[++i]);
                 else if (bmpOut == null) bmpOut = args[i];
                 else { Console.WriteLine("Argumento desconhecido: " + args[i]); return 2; }
@@ -62,6 +64,12 @@ namespace FtexDump
                 {
                     File.WriteAllBytes(ddsOut, image.DdsBytes);
                     Console.WriteLine("DDS: " + ddsOut + " (" + image.DdsBytes.Length + " bytes)");
+                }
+                if (pngOut != null)
+                {
+                    byte[] png = PngWriter.Encode(level);
+                    File.WriteAllBytes(pngOut, png);
+                    Console.WriteLine("PNG: " + pngOut + " (" + png.Length + " bytes)");
                 }
                 return 0;
             }

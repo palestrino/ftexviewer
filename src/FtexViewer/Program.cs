@@ -46,11 +46,23 @@ namespace FtexViewer
             }
         }
 
-        private static bool IsConvertFlag(string arg)
+        private static bool IsConvertDdsFlag(string arg)
         {
             string s = arg.Trim().ToLowerInvariant();
             return s == "/convertdds" || s == "-convertdds" ||
                    s == "--convert-dds" || s == "/convert-dds";
+        }
+
+        private static bool IsConvertPngFlag(string arg)
+        {
+            string s = arg.Trim().ToLowerInvariant();
+            return s == "/convertpng" || s == "-convertpng" ||
+                   s == "--convert-png" || s == "/convert-png";
+        }
+
+        private static bool IsConvertFlag(string arg)
+        {
+            return IsConvertDdsFlag(arg) || IsConvertPngFlag(arg);
         }
 
         private static bool IsConvertMode(string[] args)
@@ -61,20 +73,26 @@ namespace FtexViewer
         }
 
         /// <summary>
-        /// Converte cada arquivo informado para .dds na mesma pasta, com o
-        /// mesmo nome (sobrescreve um .dds que já exista). Não abre a janela:
-        /// mostra só uma mensagem no fim dizendo onde o DDS foi salvo (ou o
-        /// erro, se algum arquivo falhar). Devolve false se algo falhou.
+        /// Converte cada arquivo informado para .dds (ou .png, com
+        /// /convertpng) na mesma pasta, com o mesmo nome (sobrescreve o que
+        /// já exista). Não abre a janela: mostra só uma mensagem no fim
+        /// dizendo onde foi salvo (ou o erro). Devolve false se algo falhou.
         /// </summary>
-        private static bool ConvertToDds(string[] args)
+        private static bool ConvertFiles(string[] args)
         {
+            bool toPng = false;
             var inputs = new List<string>();
             foreach (string a in args)
-                if (!IsConvertFlag(a)) inputs.Add(a);
+            {
+                if (IsConvertPngFlag(a)) toPng = true;
+                else if (!IsConvertFlag(a)) inputs.Add(a);
+            }
+            string ext = toPng ? ".png" : ".dds";
+            string kind = toPng ? "PNG" : "DDS";
 
             if (inputs.Count == 0)
             {
-                MessageBox.Show(L.T("convert.noInput"),
+                MessageBox.Show(L.T(toPng ? "convert.noInputPng" : "convert.noInput"),
                     "FtexViewer", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return false;
             }
@@ -85,12 +103,13 @@ namespace FtexViewer
             {
                 try
                 {
-                    Log("Convertendo para DDS: " + input);
+                    Log("Convertendo para " + kind + ": " + input);
                     TextureImage image = TextureLoader.Load(input);
-                    string outPath = Path.ChangeExtension(input, ".dds");
-                    File.WriteAllBytes(outPath, image.DdsBytes);
+                    string outPath = Path.ChangeExtension(input, ext);
+                    byte[] bytes = toPng ? PngWriter.Encode(image.Mip0) : image.DdsBytes;
+                    File.WriteAllBytes(outPath, bytes);
                     outputs.Add(outPath);
-                    Log("DDS salvo: " + outPath + " (" + image.DdsBytes.Length +
+                    Log(kind + " salvo: " + outPath + " (" + bytes.Length +
                         " bytes, " + image.SourceKind + ", " + image.PixelFormatName + ")");
                 }
                 catch (Exception ex)
@@ -109,9 +128,9 @@ namespace FtexViewer
             }
 
             string msg = outputs.Count == 1
-                ? L.T("convert.savedOne", outputs[0])
-                : L.T("convert.savedMany", outputs.Count,
-                      string.Join("\n", outputs.ToArray()));
+                ? L.T(toPng ? "convert.savedOnePng" : "convert.savedOne", outputs[0])
+                : L.T(toPng ? "convert.savedManyPng" : "convert.savedMany",
+                      outputs.Count, string.Join("\n", outputs.ToArray()));
             MessageBox.Show(msg, "FtexViewer",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             return true;
@@ -146,10 +165,11 @@ namespace FtexViewer
 
             // Modo de conversão por linha de comando (menu de contexto do Windows):
             //   FtexViewer.exe /convertdds textura.ftex [outra.ftex ...]
-            // Converte cada arquivo para .dds na mesma pasta e sai sem abrir a janela.
+            //   FtexViewer.exe /convertpng textura.dds [outra.dds ...]
+            // Converte cada arquivo na mesma pasta e sai sem abrir a janela.
             if (IsConvertMode(args))
             {
-                Environment.Exit(ConvertToDds(args) ? 0 : 1);
+                Environment.Exit(ConvertFiles(args) ? 0 : 1);
                 return;
             }
 

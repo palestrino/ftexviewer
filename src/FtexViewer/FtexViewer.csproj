@@ -8,8 +8,8 @@
     <LangVersion>latest</LangVersion>
     <AssemblyTitle>FtexViewer — Visualizador de .ftex</AssemblyTitle>
     <AssemblyDescription>Visualiza texturas .ftex (Fox Engine / MGSV / PES), .ftc/.ftu (IW2) e .dds no Windows.</AssemblyDescription>
-    <AssemblyVersion>1.4.0.0</AssemblyVersion>
-    <FileVersion>1.4.0.0</FileVersion>
+    <AssemblyVersion>1.5.0.0</AssemblyVersion>
+    <FileVersion>1.5.0.0</FileVersion>
     <Copyright>MIT</Copyright>
     <ApplicationIcon>app.ico</ApplicationIcon>
   </PropertyGroup>

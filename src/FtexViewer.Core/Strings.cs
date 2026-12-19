@@ -329,6 +329,19 @@ namespace FtexViewer.Core
                 "{0} files converted to DDS:\n{1}",
                 "{0} archivos convertidos a DDS:\n{1}",
                 "Файлов преобразовано в DDS: {0}\n{1}" } },
+            { "convert.noInputPng", new[] {
+                "Informe o arquivo a converter.\n\nExemplo:\nFtexViewer.exe /convertpng textura.dds",
+                "Specify the file to convert.\n\nExample:\nFtexViewer.exe /convertpng texture.dds",
+                "Indica el archivo a convertir.\n\nEjemplo:\nFtexViewer.exe /convertpng textura.dds",
+                "Укажите файл для преобразования.\n\nПример:\nFtexViewer.exe /convertpng texture.dds" } },
+            { "convert.savedOnePng", new[] {
+                "PNG salvo em:\n{0}", "PNG saved to:\n{0}",
+                "PNG guardado en:\n{0}", "PNG сохранён:\n{0}" } },
+            { "convert.savedManyPng", new[] {
+                "{0} arquivos convertidos para PNG:\n{1}",
+                "{0} files converted to PNG:\n{1}",
+                "{0} archivos convertidos a PNG:\n{1}",
+                "Файлов преобразовано в PNG: {0}\n{1}" } },
             { "program.error", new[] {
                 "Erro: {0}", "Error: {0}", "Error: {0}", "Ошибка: {0}" } },
             { "program.errorDetails", new[] {

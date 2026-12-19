@@ -1,18 +1,18 @@
 ; FtexViewer — instalador para Windows (NSIS 3)
-; Gera: FtexViewer-1.4.0-Setup.exe
+; Gera: FtexViewer-1.5.0-Setup.exe
 ; Rodar a partir desta pasta (instalador/):
 ;   makensis FtexViewer.nsi
 ;
 ; O instalador:
 ;   - instala em C:\Program Files\FtexViewer (pede permissão de admin)
 ;   - cria atalhos no Menu Iniciar e na Área de Trabalho
-;   - associa .ftex, .ftc e .ftu ao FtexViewer (dois cliques abrem nele)
+;   - associa .ftex, .ftc, .ftu e .dds ao FtexViewer (dois cliques abrem nele)
 ;   - registra o desinstalador no Painel de Controle
 ; O desinstalador remove o programa, os atalhos e as associações
 ; (só devolve a extensão se ela ainda apontar para o FtexViewer).
 
 !define APPNAME "FtexViewer"
-!define VERSION "1.4.0"
+!define VERSION "1.5.0"
 !define PUBLISHER "FtexViewer"
 
 Name "${APPNAME} ${VERSION}"
@@ -61,10 +61,10 @@ LangString WelcomeTitle ${LANG_PORTUGUESEBR} "Bem-vindo ao instalador do ${APPNA
 LangString WelcomeTitle ${LANG_ENGLISH} "Welcome to the ${APPNAME} installer"
 LangString WelcomeTitle ${LANG_SPANISH} "Bienvenido al instalador de ${APPNAME}"
 LangString WelcomeTitle ${LANG_RUSSIAN} "Добро пожаловать в установщик ${APPNAME}"
-LangString WelcomeText ${LANG_PORTUGUESEBR} "Este assistente instala o ${APPNAME} ${VERSION} no seu computador.$\r$\n$\r$\nO ${APPNAME} abre imagens .ftex (Fox Engine e Mario Kart 8 / BFRES), .ftc / .ftu e .dds. Depois de instalar, dar dois cliques num arquivo .ftex abre ele direto no programa."
-LangString WelcomeText ${LANG_ENGLISH} "This wizard installs ${APPNAME} ${VERSION} on your computer.$\r$\n$\r$\n${APPNAME} opens .ftex images (Fox Engine and Mario Kart 8 / BFRES), .ftc / .ftu and .dds. After installing, double-clicking a .ftex file opens it right in the program."
-LangString WelcomeText ${LANG_SPANISH} "Este asistente instala ${APPNAME} ${VERSION} en tu computadora.$\r$\n$\r$\n${APPNAME} abre imágenes .ftex (Fox Engine y Mario Kart 8 / BFRES), .ftc / .ftu y .dds. Después de instalar, hacer doble clic en un archivo .ftex lo abre directamente en el programa."
-LangString WelcomeText ${LANG_RUSSIAN} "Этот мастер установит ${APPNAME} ${VERSION} на ваш компьютер.$\r$\n$\r$\n${APPNAME} открывает изображения .ftex (Fox Engine и Mario Kart 8 / BFRES), .ftc / .ftu и .dds. После установки двойной щелчок по файлу .ftex откроет его прямо в программе."
+LangString WelcomeText ${LANG_PORTUGUESEBR} "Este assistente instala o ${APPNAME} ${VERSION} no seu computador.$\r$\n$\r$\nO ${APPNAME} abre imagens .ftex (Fox Engine e Mario Kart 8 / BFRES), .ftc / .ftu e .dds. Depois de instalar, dar dois cliques num arquivo .ftex ou .dds abre ele direto no programa."
+LangString WelcomeText ${LANG_ENGLISH} "This wizard installs ${APPNAME} ${VERSION} on your computer.$\r$\n$\r$\n${APPNAME} opens .ftex images (Fox Engine and Mario Kart 8 / BFRES), .ftc / .ftu and .dds. After installing, double-clicking a .ftex or .dds file opens it right in the program."
+LangString WelcomeText ${LANG_SPANISH} "Este asistente instala ${APPNAME} ${VERSION} en tu computadora.$\r$\n$\r$\n${APPNAME} abre imágenes .ftex (Fox Engine y Mario Kart 8 / BFRES), .ftc / .ftu y .dds. Después de instalar, hacer doble clic en un archivo .ftex o .dds lo abre directamente en el programa."
+LangString WelcomeText ${LANG_RUSSIAN} "Этот мастер установит ${APPNAME} ${VERSION} на ваш компьютер.$\r$\n$\r$\n${APPNAME} открывает изображения .ftex (Fox Engine и Mario Kart 8 / BFRES), .ftc / .ftu и .dds. После установки двойной щелчок по файлу .ftex или .dds откроет его прямо в программе."
 LangString RunApp ${LANG_PORTUGUESEBR} "Abrir o ${APPNAME}"
 LangString RunApp ${LANG_ENGLISH} "Open ${APPNAME}"
 LangString RunApp ${LANG_SPANISH} "Abrir ${APPNAME}"
@@ -93,6 +93,14 @@ LangString ConvertToDds ${LANG_PORTUGUESEBR} "Converter para DDS"
 LangString ConvertToDds ${LANG_ENGLISH} "Convert to DDS"
 LangString ConvertToDds ${LANG_SPANISH} "Convertir a DDS"
 LangString ConvertToDds ${LANG_RUSSIAN} "Преобразовать в DDS"
+LangString DdsDescription ${LANG_PORTUGUESEBR} "Textura DDS"
+LangString DdsDescription ${LANG_ENGLISH} "DDS texture"
+LangString DdsDescription ${LANG_SPANISH} "Textura DDS"
+LangString DdsDescription ${LANG_RUSSIAN} "Текстура DDS"
+LangString ConvertToPng ${LANG_PORTUGUESEBR} "Converter para PNG"
+LangString ConvertToPng ${LANG_ENGLISH} "Convert to PNG"
+LangString ConvertToPng ${LANG_SPANISH} "Convertir a PNG"
+LangString ConvertToPng ${LANG_RUSSIAN} "Преобразовать в PNG"
 LangString LockedInstall ${LANG_PORTUGUESEBR} "O ${APPNAME} está aberto e o Windows não deixa atualizar o programa em uso.$\r$\n$\r$\nFeche o ${APPNAME} e clique em Repetir para continuar a instalação."
 LangString LockedInstall ${LANG_ENGLISH} "${APPNAME} is open and Windows will not update a program that is in use.$\r$\n$\r$\nClose ${APPNAME} and click Retry to continue the installation."
 LangString LockedInstall ${LANG_SPANISH} "${APPNAME} está abierto y Windows no permite actualizar un programa en uso.$\r$\n$\r$\nCierra ${APPNAME} y haz clic en Reintentar para continuar la instalación."
@@ -128,9 +136,12 @@ FunctionEnd
 ; ---------------------------------------------------------------------------
 ; Função auxiliar: associa uma extensão ao ProgID do FtexViewer.
 ; Chamar com (nesta ordem): Push ".ftex" / Push "FtexViewer.ftex" /
-; Push "Textura FTEX" / Call RegisterExtension
+; Push "Textura FTEX" / Push "convertdds" / Push "$(ConvertToDds)" /
+; Call RegisterExtension  (o verbo é a opção do menu de contexto)
 ; ---------------------------------------------------------------------------
 Function RegisterExtension
+    Pop $4 ; rótulo do item do menu de contexto
+    Pop $3 ; verbo do menu de contexto (convertdds / convertpng)
     Pop $2 ; descrição
     Pop $1 ; ProgID
     Pop $0 ; extensão
@@ -138,12 +149,13 @@ Function RegisterExtension
     WriteRegStr HKCR "$1" "" "$2"
     WriteRegStr HKCR "$1\DefaultIcon" "" "$INSTDIR\${APPNAME}.exe,0"
     WriteRegStr HKCR "$1\shell\open\command" "" '"$INSTDIR\${APPNAME}.exe" "%1"'
-    ; Item "Converter para DDS" no menu de contexto do Explorer:
-    ; converte o arquivo para .dds na mesma pasta, sem abrir a janela.
-    WriteRegStr HKCR "$1\shell\convertdds" "" "$(ConvertToDds)"
-    WriteRegStr HKCR "$1\shell\convertdds" "Icon" "$INSTDIR\${APPNAME}.exe,0"
-    WriteRegStr HKCR "$1\shell\convertdds" "MultiSelectModel" "Player"
-    WriteRegStr HKCR "$1\shell\convertdds\command" "" '"$INSTDIR\${APPNAME}.exe" /convertdds "%1"'
+    ; Item de conversão no menu de contexto do Explorer ("Converter para
+    ; DDS" no .ftex, "Converter para PNG" no .dds): converte o arquivo na
+    ; mesma pasta, sem abrir a janela.
+    WriteRegStr HKCR "$1\shell\$3" "" "$4"
+    WriteRegStr HKCR "$1\shell\$3" "Icon" "$INSTDIR\${APPNAME}.exe,0"
+    WriteRegStr HKCR "$1\shell\$3" "MultiSelectModel" "Player"
+    WriteRegStr HKCR "$1\shell\$3\command" "" '"$INSTDIR\${APPNAME}.exe" /$3 "%1"'
 FunctionEnd
 
 ; Remove a extensão só se ela ainda apontar para o nosso ProgID
@@ -210,14 +222,26 @@ Section "$(SecInstallName)" SecInstall
     Push ".ftex"
     Push "FtexViewer.ftex"
     Push "$(FtexDescription)"
+    Push "convertdds"
+    Push "$(ConvertToDds)"
     Call RegisterExtension
     Push ".ftc"
     Push "FtexViewer.ftc"
     Push "$(FtexIwDescription)"
+    Push "convertdds"
+    Push "$(ConvertToDds)"
     Call RegisterExtension
     Push ".ftu"
     Push "FtexViewer.ftu"
     Push "$(FtexIwDescription)"
+    Push "convertdds"
+    Push "$(ConvertToDds)"
+    Call RegisterExtension
+    Push ".dds"
+    Push "FtexViewer.dds"
+    Push "$(DdsDescription)"
+    Push "convertpng"
+    Push "$(ConvertToPng)"
     Call RegisterExtension
 
     ; Atalhos
@@ -267,9 +291,13 @@ Section "Uninstall"
     Push ".ftu"
     Push "FtexViewer.ftu"
     Call un.RemoveExtensionIfOurs
+    Push ".dds"
+    Push "FtexViewer.dds"
+    Call un.RemoveExtensionIfOurs
     DeleteRegKey HKCR "FtexViewer.ftex"
     DeleteRegKey HKCR "FtexViewer.ftc"
     DeleteRegKey HKCR "FtexViewer.ftu"
+    DeleteRegKey HKCR "FtexViewer.dds"
 
     DeleteRegKey HKLM "SOFTWARE\${APPNAME}"
     DeleteRegKey HKLM "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\${APPNAME}"
